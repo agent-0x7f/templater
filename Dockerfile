@@ -1,5 +1,6 @@
-FROM jetty:9-jdk8
+FROM nginx/nginx-unprivileged:1.30.9-alpine-slim
 
-ADD templater-server/target/templater-server-1.0-SNAPSHOT.war webapps/ROOT.war
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY public/ /usr/share/nginx/html/
 
-HEALTHCHECK CMD curl --fail http://localhost:8080/templater.css || exit 1
+HEALTHCHECK CMD wget -q --spider http://127.0.0.1:8080/ || exit 1
