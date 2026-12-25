@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Templater</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="generate.js" defer></script>
+    <script src="page.js" defer></script>
+</head>
+
+<body>
+<noscript>This page needs JavaScript.</noscript>
+
+<form novalidate autocomplete="off" autocapitalize="off" spellcheck="false">
+    <section class="input">
+        <h2>Input</h2>
+
+        <div class="fields">
+            <label for="data">Data</label>
+            <textarea id="data" rows="7" tabindex="1" autofocus></textarea>
+
+            <label for="template">Template</label>
+            <textarea id="template" rows="7" tabindex="2"></textarea>
+
+            <details>
+                <summary>(syntax)</summary>
+                <dl>
+                    <dt>@0@</dt>
+                    <dd>whole input data line, when there's no separator</dd>
+                    <dt>@0@ @1@ ... @i@</dt>
+                    <dd>data line tokens, split by separator</dd>
+                    <dt>@upper0@</dt>
+                    <dd>UPPERCASE</dd>
+                    <dt>@lower0@</dt>
+                    <dd>lowercase</dd>
+                    <dt>@title0@</dt>
+                    <dd>Title Case</dd>
+                    <dt>@reverse0@</dt>
+                    <dd>reverse</dd>
+                    <dt>@swapcase0@</dt>
+                    <dd>SwApCaSe/sWaPcAsE</dd>
+                    <dt>@num@</dt>
+                    <dd>line number (index)</dd>
+                </dl>
+            </details>
+
+            <label for="separator">Data token separator (optional)</label>
+            <input id="separator" tabindex="3" placeholder="character or regex (\t = tab)">
+        </div>
+
+        <footer>
+            <button type="button" id="example" tabindex="6">Example</button>
+            <button type="reset" tabindex="7">Clear</button>
+            <button type="submit" tabindex="4">Generate</button>
+        </footer>
+    </section>
+
+    <section class="output">
+        <h2>Output</h2>
+
+        <div class="fields">
+            <textarea id="output" rows="27" tabindex="5" aria-label="Output"></textarea>
+        </div>
+    </section>
+</form>
+</body>
+</html>
